@@ -30,7 +30,7 @@ fi
 mkdir -p "$DEST_DIR/chapters"
 
 cp "$SRC_DIR/main.pdf" "$DEST_DIR/quantum_scattering_note.pdf"
-cp "$CARBON_SRC" "$DEST_DIR/carbon_fusion.pdf"
+cp "$CARBON_SRC" "$DEST_DIR/ama.pdf"
 cp "$SRC_DIR"/chapters/*.pdf "$DEST_DIR/chapters/"
 
 git add pdf/
