@@ -1,29 +1,40 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SRC="$HOME/research/tex/quantum_scattering_note/out/main.pdf"
+SRC_DIR="$HOME/research/tex/quantum_scattering_note/out"
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DEST="$REPO_DIR/pdf/quantum_scattering_note.pdf"
-
-if [ ! -f "$SRC" ]; then
-  echo "PDF not found: $SRC"
-  exit 1
-fi
-
-mkdir -p "$REPO_DIR/pdf"
-cp "$SRC" "$DEST"
+DEST_DIR="$REPO_DIR/pdf"
 
 cd "$REPO_DIR"
 
-git add pdf/quantum_scattering_note.pdf
+# First sync changes made on GitHub.
+git pull --rebase origin main
+
+if [ ! -f "$SRC_DIR/main.pdf" ]; then
+  echo "Full PDF not found: $SRC_DIR/main.pdf"
+  exit 1
+fi
+
+if [ ! -d "$SRC_DIR/chapters" ]; then
+  echo "Chapter PDF directory not found: $SRC_DIR/chapters"
+  echo "Run ./build_chapters.sh first."
+  exit 1
+fi
+
+mkdir -p "$DEST_DIR/chapters"
+
+cp "$SRC_DIR/main.pdf" "$DEST_DIR/quantum_scattering_note.pdf"
+cp "$SRC_DIR"/chapters/*.pdf "$DEST_DIR/chapters/"
+
+git add pdf/
 
 if git diff --cached --quiet; then
   echo "No changes to publish."
   exit 0
 fi
 
-git commit -m "Update quantum scattering note"
+git commit -m "Update quantum scattering notes"
 git push
 
 echo "Published:"
-echo "https://Kakikueba523.github.io/physics-notes/pdf/quantum_scattering_note.pdf"
+echo "https://Kakikueba523.github.io/physics-notes/"
