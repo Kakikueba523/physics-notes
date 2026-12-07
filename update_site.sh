@@ -2,7 +2,7 @@
 set -euo pipefail
 
 SRC_DIR="$HOME/research/tex/quantum_scattering_note/out"
-CARBON_SRC="$HOME/research/tex/fusion/carbon/out/main.pdf"
+CARBON_SRC="$HOME/research/tex/fusion/AMA/out/main.pdf"
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEST_DIR="$REPO_DIR/pdf"
 
