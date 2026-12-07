@@ -6,9 +6,10 @@
   <title>Physics Notes</title>
   <style>
     :root {
-      color-scheme: light dark;
+      color-scheme: dark;
       --bg: #0f172a;
       --panel: rgba(15, 23, 42, 0.72);
+      --panel-strong: rgba(30, 41, 59, 0.78);
       --text: #e5e7eb;
       --muted: #94a3b8;
       --line: rgba(148, 163, 184, 0.22);
@@ -16,9 +17,7 @@
       --accent2: #a78bfa;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -36,12 +35,10 @@
     .page {
       width: min(920px, calc(100% - 40px));
       margin: 0 auto;
-      padding: 96px 0 72px;
+      padding: 88px 0 72px;
     }
 
-    header {
-      margin-bottom: 44px;
-    }
+    header { margin-bottom: 48px; }
 
     .eyebrow {
       margin: 0 0 12px;
@@ -68,9 +65,20 @@
       background: linear-gradient(90deg, var(--accent), var(--accent2));
     }
 
+    section { margin-top: 44px; }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
     .notes {
       display: grid;
-      gap: 16px;
+      gap: 14px;
     }
 
     .note {
@@ -78,7 +86,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 24px;
-      padding: 24px 26px;
+      padding: 22px 24px;
       color: inherit;
       text-decoration: none;
       background: var(--panel);
@@ -94,26 +102,35 @@
     .note:hover {
       transform: translateY(-2px);
       border-color: rgba(125, 211, 252, 0.48);
-      background: rgba(15, 23, 42, 0.9);
+      background: var(--panel-strong);
+    }
+
+    .note.primary {
+      padding: 26px;
+      border-color: rgba(125, 211, 252, 0.28);
     }
 
     .note-title {
       margin: 0;
-      font-size: 1.18rem;
+      font-size: 1.08rem;
       font-weight: 650;
       letter-spacing: -0.01em;
     }
 
+    .primary .note-title {
+      font-size: 1.22rem;
+    }
+
     .note-meta {
-      margin-top: 6px;
+      margin-top: 5px;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
     }
 
     .arrow {
       flex: 0 0 auto;
       color: var(--accent);
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       transition: transform 160ms ease;
     }
 
@@ -132,11 +149,11 @@
     @media (max-width: 600px) {
       .page {
         width: min(100% - 28px, 920px);
-        padding-top: 64px;
+        padding-top: 60px;
       }
 
       .note {
-        padding: 20px;
+        padding: 19px;
       }
     }
   </style>
@@ -149,19 +166,60 @@
       <div class="rule"></div>
     </header>
 
-    <section class="notes" aria-label="Notes">
-      <a class="note" href="pdf/quantum_scattering_note.pdf">
-        <div>
-          <p class="note-title">量子散乱のノート</p>
-          <div class="note-meta">PDF</div>
-        </div>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
+    <section>
+      <h2>Full note</h2>
+      <div class="notes">
+        <a class="note primary" href="pdf/quantum_scattering_note.pdf">
+          <div>
+            <p class="note-title">量子散乱のノート</p>
+            <div class="note-meta">Complete PDF</div>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
     </section>
 
-    <footer>
-      Physics Notes
-    </footer>
+    <section>
+      <h2>Chapters</h2>
+      <div class="notes">
+        <a class="note" href="pdf/chapters/01_intro.pdf">
+          <div><p class="note-title">01 — Intro</p><div class="note-meta">PDF</div></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="note" href="pdf/chapters/02_green.pdf">
+          <div><p class="note-title">02 — Green function</p><div class="note-meta">PDF</div></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="note" href="pdf/chapters/approximation_in_potential_scattering.pdf">
+          <div><p class="note-title">Approximation in potential scattering</p><div class="note-meta">PDF</div></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="note" href="pdf/chapters/resonance.pdf">
+          <div><p class="note-title">Resonance</p><div class="note-meta">PDF</div></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="note" href="pdf/chapters/cc.pdf">
+          <div><p class="note-title">Coupled channels</p><div class="note-meta">PDF</div></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="note" href="pdf/chapters/few_channel_mb.pdf">
+          <div><p class="note-title">Few-channel many-body</p><div class="note-meta">PDF</div></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="note" href="pdf/chapters/mb_scatt.pdf">
+          <div><p class="note-title">Many-body scattering</p><div class="note-meta">PDF</div></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>Physics Notes</footer>
   </main>
 </body>
 </html>
